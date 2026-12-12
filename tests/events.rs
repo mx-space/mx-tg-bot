@@ -241,3 +241,11 @@ fn activity_like_with_and_without_reader() {
         Message::text("「T」有人点赞了哦！\n")
     );
 }
+
+#[test]
+fn republish_events_dispatch_as_create() {
+    assert_eq!(dispatch_event("post.republish"), "post.create");
+    assert_eq!(dispatch_event("note.republish"), "note.create");
+    assert_eq!(dispatch_event("note.update"), "note.update");
+    assert_eq!(dispatch_event("post.unpublish"), "post.unpublish");
+}
