@@ -407,19 +407,10 @@ async fn send_owner(state: &AppState, msg: &Message) -> Option<i32> {
         .map(|id| id.0)
 }
 
-pub fn dispatch_event(event: &str) -> &str {
-    match event {
-        "post.republish" => "post.create",
-        "note.republish" => "note.create",
-        other => other,
-    }
-}
-
 pub async fn dispatch(state: Arc<AppState>, event: String, payload: Value, source: Source) {
     tracing::info!("mx event {event} source={source:?}");
     let groups = &MX_WATCH_GROUP_IDS;
     let now = Utc::now();
-    let event = dispatch_event(&event).to_string();
     match event.as_str() {
         "post.create" | "post.update" => {
             let (Some(post), Some(agg)) = (decode::<Doc>(&event, payload), aggregate(&state).await)
