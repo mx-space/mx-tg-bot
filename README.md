@@ -86,4 +86,4 @@ If `getWebhookInfo` reports pending updates for 3 checks in a row (5 min apart),
 
 ## License
 
-2023 © [Innei](https://innei.in), MIT License.
+2027 © [Innei](https://innei.in), MIT License.
